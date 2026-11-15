@@ -435,6 +435,22 @@ function preprocessBaseUnit(input, matcher, base) {
 }
 
 /**
+ * Transforms x² and x³ postfix to x^2 and x^3.
+ * Allows numbers, variables and expressions in parentheses as x.
+ * @param {String} input Input to be evaluated
+ * @returns Preprocessed input
+ */
+function postfixToPow(input) {
+  return input
+    /* parentheses (to ensure "(a+b)²" will be correct) */
+    .replace(/(\([^()]*\))\s*²/g, '($1)^(2)')
+    .replace(/(\([^()]*\))\s*³/g, '($1)^(3)')
+    /* then simple tokens: variables/function names or numbers */
+    .replace(/([A-Za-z_]\w*|\d+(?:\.\d+)?)\s*²/g, '($1)^(2)')
+    .replace(/([A-Za-z_]\w*|\d+(?:\.\d+)?)\s*³/g, '($1)^(3)');
+}
+
+/**
  * Preprocesses an input string before giving it to Math.evaluate(...).
  * @param {String} input Input to be evaluated
  * @returns Preprocessed input
@@ -445,6 +461,7 @@ function preprocessInput(input) {
     input=preprocessBaseUnit(input,bin,2);
     input=preprocessBaseUnit(input,oct,8);
     input=preprocessBaseUnit(input,hex,16);
+    input=postfixToPow(input);
 
     return input;
 }
