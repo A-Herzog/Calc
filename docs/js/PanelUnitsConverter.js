@@ -63,6 +63,7 @@ const convertDataPressure=[];
 const convertDataWeightAndMass=[];
 const convertDataAngle=[];
 const convertDataTime=[];
+const convertDataFuelConsumption=[];
 
 const convertDataAll=[
   convertDataLength,
@@ -75,7 +76,8 @@ const convertDataAll=[
   convertDataPressure,
   convertDataWeightAndMass,
   convertDataAngle,
-  convertDataTime
+  convertDataTime,
+  convertDataFuelConsumption
 ];
 
 function initConverter() {
@@ -135,6 +137,7 @@ function initConverter() {
     {name: language.units.velocityMs, unit: language.units.velocityMsUnit, factor: 3.6, moreNames: ["ms"]},
     {name: language.units.velocityMih, unit: "miles/h", factor: 1.609344, moreNames: ["mih","mi/h"]},
     {name: language.units.velocityKnots, unit: language.units.velocityKnotsUnit, factor: 1.852, wiki: language.units.velocityKnotsWiki},
+    {name: language.units.velocityFeetPerSecond, unit: "ft/sec", factor: 1/0.911344416},
     {name: language.units.velocityMach, unit: "Mach", factor: 1236, wiki: language.units.velocityMachWiki},
     {name: language.units.velocityLightspeed, factor: 3.6*299792458, wiki: language.units.velocityLightspeedWiki},
     {name: language.units.velocityWarpFactor, calcToBase: x=>warpTokmh(x), calcFromBase: x=>kmhToWarp(x), wiki: language.units.velocityWarpFactorWiki,moreNames: ["Warpfaktor","Warp"]}
@@ -169,7 +172,8 @@ function initConverter() {
     {name: language.units.pressureBar, unit: "Bar", factor: 100000},
     {name: language.units.pressuremmHg, unit: "mmHg", factor: 101325/760, wiki: language.units.pressuremmHgWiki},
     {name: language.units.pressureATM, unit: "atm", factor: 1.0133E5, wiki: language.units.pressureATMWiki},
-    {name: language.units.pressurePSI, unit: "psi", factor: 6894.8, wiki: language.units.pressurePSIWiki}
+    {name: language.units.pressurePSI, unit: "psi", factor: 6894.8, wiki: language.units.pressurePSIWiki},
+    {name: language.units.pressureTorr, unit: "Torr", factor: 1/0.00750061683, wiki: language.units.pressureTorrWiki}
   ]);
 
   convertDataWeightAndMass.push(...[
@@ -181,14 +185,18 @@ function initConverter() {
     {name: language.units.WeightAndMassNewton, unit: "N" ,factor: 0.10197160050137, wiki: language.units.WeightAndMassNewtonWiki},
     {name: language.units.WeightAndMassPound ,factor: 0.37324170498304, wiki: language.units.WeightAndMassPoundWiki},
     {name: language.units.WeightAndMassOunces, factor: 0.031103473480401, wiki: language.units.WeightAndMassOuncesWiki, moreNames: ["Unze"]},
-    {name: language.units.WeightAndMassCarat, factor: 0.2/1000, wiki: language.units.WeightAndMassCaratWiki}
+    {name: language.units.WeightAndMassCarat, factor: 0.2/1000, wiki: language.units.WeightAndMassCaratWiki},
+    {name: language.units.WeightAndMassDalton, unit: "Dalton", factor: 1.66053906892E-27 , wiki: "1.66053906892(52)e-27 "}
   ]);
 
   convertDataAngle.push(...[
     {name: language.units.angleDEG, unit: '° DEG', initialValue: 360, wiki: language.units.angleDEGWiki, moreNames: ["DEG"]},
     {name: language.units.angleRAD, unit: "RAD", factor: 180/Math.PI, wiki: language.units.angleRADWiki},
+    {name: language.units.angleMRAD, unit: "mRAD", factor: 180/Math.PI/1000},
     {name: language.units.angleGON, unit: "gon", factor: 360/400, wiki: language.units.angleGONWiki, moreNames: ["GRAD"]},
-    {name: language.units.angleFullCircle, factor: 360}
+    {name: language.units.angleFullCircle, factor: 360},
+    {name: language.units.angleArcMinute, factor: 1/60, wiki: language.units.angleArcMinuteWiki},
+    {name: language.units.angleArcSecond, factor: 1/3600, wiki: language.units.angleArcSecondWiki},
   ]);
 
   convertDataTime.push(...[
@@ -211,6 +219,11 @@ function initConverter() {
     {name: language.units.timeYoctoSeconds, unit: "ys", calcToBase: x=>x/1E24, calcFromBase: x=>x*1E24, moreNames: ["Yoctosecond","Yoctosekunde"]}
   ]);
 
+  convertDataFuelConsumption.push(...[
+    {name: language.units.fuelConsumptionLiterPer100km, unit: "l/(100km)", initialValue: 10},
+    {name: language.units.fuelConsumptionKmPerLiter, unit: "km/l", calcToBase: x=>100/x, calcFromBase: x=>100/x},
+    {name: language.units.fuelConsumptionMPG, unit: "MPG", calcToBase: x=>235.214583333333/x, calcFromBase: x=>235.214583333333/x}
+  ]);
 }
 
 function convertValue(value, oldUnit, newUnit) {
@@ -275,6 +288,7 @@ class UnitsConverterPanel extends Panel {
     this.#buildUnitsPanel(language.units.WeightAndMass,convertDataWeightAndMass);
     this.#buildUnitsPanel(language.units.angle,convertDataAngle);
     this.#buildUnitsPanel(language.units.time,convertDataTime);
+    this.#buildUnitsPanel(language.units.fuelConsumption,convertDataFuelConsumption);
 
     /* Start */
     this.#selectPanel();
