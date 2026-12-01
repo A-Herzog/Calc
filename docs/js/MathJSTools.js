@@ -72,7 +72,7 @@ function preprocessMultiFunction(name, params) {
   /* Term parameter */
   if (typeof(params[0])!='string') throw new Error("First parameter of "+name+" has to be a string.");
   const termString=params[0];
-  const term=math.compile(termString);
+  const term=math.compile(preprocessInput(termString));
 
   /* Variable, min and max */
   let variable='x';
@@ -95,10 +95,14 @@ function preprocessMultiFunction(name, params) {
 
 /**
  * Definition of a function of type sumx("term","variable",min,max) summing "term" over variable "variable" from min to max (in steps of size 1)
- * @param  {...any} params Function parameters
+ * @param  any[] params Function parameters
+ * @param object math MathJS object
+ * @param object scope MathJS scope
  * @returns Sum
  */
-function sumX(...params) {
+function sumx(params, math, scope) {
+  params=params.map(arg=>arg.value);
+
   const expr=preprocessMultiFunction("sumx",params);
 
   const variable=expr.variable;
@@ -139,21 +143,29 @@ function sumX(...params) {
   }
 
   /* If the term contains the variable, we have to evaluate it for each value */
+  const localScope={};
+  for (let key in scope) if (scope[key].wrappedObject) {
+    for (let scopeEntryName in scope[key].wrappedObject) localScope[scopeEntryName]=scope[key].wrappedObject[scopeEntryName];
+  }
+
   let sum=0;
-  const scope={};
   for (let i=min;i<=max;i++) {
-    scope[variable]=i;
-    sum+=term.evaluate(scope);
+    localScope[variable]=i;
+    sum+=term.evaluate(localScope);
   }
   return sum;
 }
 
 /**
  * Definition of a function of type prodx("term","variable",min,max) multiplying "term" over variable "variable" from min to max (in steps of size 1)
- * @param  {...any} params Function parameters
+ * @param  any[] params Function parameters
+ * @param object math MathJS object
+ * @param object scope MathJS scope
  * @returns Product
  */
-function prodX(...params) {
+function prodx(params, math, scope) {
+  params=params.map(arg=>arg.value);
+
   const expr=preprocessMultiFunction("prodx",params);
 
   const variable=expr.variable;
@@ -168,11 +180,15 @@ function prodX(...params) {
   }
 
   /* If the term contains the variable, we have to evaluate it for each value */
+  const localScope={};
+  for (let key in scope) if (scope[key].wrappedObject) {
+    for (let scopeEntryName in scope[key].wrappedObject) localScope[scopeEntryName]=scope[key].wrappedObject[scopeEntryName];
+  }
+
   let prod=1;
-  const scope={};
   for (let i=min;i<=max;i++) {
-    scope[variable]=i;
-    prod*=term.evaluate(scope);
+    localScope[variable]=i;
+    prod*=term.evaluate(localScope);
   }
 
   return prod;
@@ -180,13 +196,27 @@ function prodX(...params) {
 
 /**
  * Definition of a function of type integrate("term","variable",min,max) calculating the integral over "term" using Simpsons rule.
- * @param  {...any} params Function parameters
+ * @param  any[] params Function parameters
+ * @param object math MathJS object
+ * @param object scope MathJS scope
  * @returns Integral value
  */
-function integrate(...params) {
+function integrate(params, math, scope) {
+  params=params.map(arg=>arg.value);
+
   const expr=preprocessMultiFunction("integrate",params);
 
-  const STEPS=2**18+1; /* Must be multiple of 4 plus 1 */
+  let hasGlobalScope=false;
+  const localScope={};
+  for (let key in scope) if (scope[key].wrappedObject) {
+    for (let scopeEntryName in scope[key].wrappedObject) {
+      localScope[scopeEntryName]=scope[key].wrappedObject[scopeEntryName];
+      hasGlobalScope=true;
+    }
+  }
+
+  let STEPS=2**18+1; /* Must be multiple of 4 plus 1 */
+  if (hasGlobalScope) STEPS=2**12+1; /* Must be multiple of 4 plus 1 */
 
   /* Simpsons rule */
   let sum=0;
@@ -195,9 +225,8 @@ function integrate(...params) {
     const factor=(i==0 || i==STEPS-1)?1:((i%2==1)?4:2);
     /* Rectangle rule: const factor=(i==0 || i==STEPS-1)?0.5:1; */
 
-    const scope={};
-    scope[expr.variable]=x;
-    sum+=expr.term.evaluate(scope)*factor;
+    localScope[expr.variable]=x;
+    sum+=expr.term.evaluate(localScope)*factor;
   }
 
   return sum/3*(expr.max-expr.min)/(STEPS-1);
@@ -377,9 +406,9 @@ function loadMathJSExtensions() {
     binomial: (n,k)=>binomDirect(n,k),
     eye: n=>eye(n),
     /* t: m=>math.transpose(m), transpose([[1;2];[3;4]]) */
-    sumx: sumX,
-    prodx: prodX,
-    integrate: integrate,
+    /* sumx: sumx, -> imported below as a raw function to get scope */
+    /* prodx: prodx, -> imported below as a raw function to get scope */
+    /* integrate: integrate, -> imported below as a raw function to get scope */
     trunc: trunc,
     int: roundInt,
     frac: frac,
@@ -410,6 +439,15 @@ function loadMathJSExtensions() {
     AC_EV: AC_EV,
     convert: unitConvert,
   });
+
+  sumx.rawArgs=true;
+  math.import({sumx});
+
+  prodx.rawArgs=true;
+  math.import({prodx});
+
+  integrate.rawArgs=true;
+  math.import({integrate});
 }
 
 const decimalSeparatorReplace=new RegExp('\\,|\\;','g');
