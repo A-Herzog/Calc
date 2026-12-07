@@ -568,6 +568,9 @@ lang.expressionBuilder.functions.isPrime.info="Liefert 1 zurück, wenn die als P
 lang.expressionBuilder.functions.eulerphi={};
 lang.expressionBuilder.functions.eulerphi.name="Eulersche phi-Funktion";
 lang.expressionBuilder.functions.eulerphi.info="Berechnet den Wert der Eulerschen phi-Funktion. Die phi-Funktion gibt für eine natürliche Zahl die Anzahl der teilerfremden natürlichen Zahlen, die nicht größer als die Zahl selber sind, an. Für Primzahlen <tt>n</tt> gilt damit stets <tt>phi(n)=n-1</tt>.";
+lang.expressionBuilder.functions.harmonic={};
+lang.expressionBuilder.functions.harmonic.name="Harmonische Zahl";
+lang.expressionBuilder.functions.harmonic.info="Berechnet die n-te harmonische Zahl H(n)=1+1/2+1/3+...+1/n.";
 
 lang.expressionBuilder.trigonometric={};
 lang.expressionBuilder.trigonometric.name="Trigonometrische Funktionen";
@@ -1494,6 +1497,9 @@ lang.expressionBuilder.functions.isPrime.info="Returns 1 if the natural number p
 lang.expressionBuilder.functions.eulerphi={};
 lang.expressionBuilder.functions.eulerphi.name="Euler's phi function";
 lang.expressionBuilder.functions.eulerphi.info="Calculates the value of Euler's phi function. For a natural number, the phi function specifies the number of divisors of natural numbers that are not greater than the number itself. For prime numbers <tt>n</tt> it always holds: <tt>phi(n)=n-1</tt>.";
+lang.expressionBuilder.functions.harmonic={};
+lang.expressionBuilder.functions.harmonic.name="Harmonic number";
+lang.expressionBuilder.functions.harmonic.info="Calculates the value of the harmonic number. The harmonic number is defined as the sum of the reciprocals of the first <tt>n</tt> natural numbers: <tt>H(n)=1+1/2+1/3+...+1/n</tt>.";
 
 lang.expressionBuilder.trigonometric={};
 lang.expressionBuilder.trigonometric.name="Trigonometric functions";

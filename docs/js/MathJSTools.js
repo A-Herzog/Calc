@@ -415,6 +415,7 @@ function loadMathJSExtensions() {
     beta: betafn,
     lowerRegGamma: lowRegGamma, /* P(a,x) */
     upperRegGamma: (a,x)=>1-lowRegGamma(a,x), /* Q(a,x)=1-P(a,x) */
+    harmonic: n=>harmonic(n),
     cv: cv,
     scv: scv,
     geomean: geomean,
@@ -575,6 +576,26 @@ function formatMathResult(result) {
 
   /* Unknown object format */
   return ""+result;
+}
+
+/**
+ * Harmonic number H(n)=1+1/2+1/3+...+1/n
+ * @param {number} n Number
+ * @returns Harmonic number H(n)
+ */
+function harmonic(n) {
+  if (typeof(n)!='number') return Number.NaN;
+  n=Math.round(n);
+  if (n<1) return Number.NaN;
+  if (n<=1_000_000) {
+    let sum=0;
+    for (let i=1;i<=n;i++) sum+=1/i;
+    return sum;
+  } else {
+    /* Approximation for large n */
+    const gamma=0.577215664901532;
+    return Math.log(n) + gamma + 1/(2*n) - 1/(12*n**2) + 1/(120*n**4) + 1/(252*n**6) - 1/(240*n**8) + 1/(132*n**10);
+  }
 }
 
 const defaultScope={

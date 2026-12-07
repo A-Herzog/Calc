@@ -208,7 +208,8 @@ function buildExpressions() {
     {symbol: "zeta", full: "zeta(x)", data: "zeta"},
     {symbol: "erf", full: "erf(x)", data: "erf"},
     {symbol: "isPrime", full: "isPrime(n)", data: "isPrime", examples: ["isPrime(10007)=1","isPrime(2*3*5)=0"]},
-    {symbol: "eulerphi", full: "eulerphi(n)", data: "eulerphi", examples: ["eulerphi(17)=16","eulerphi(100)=40"]}
+    {symbol: "eulerphi", full: "eulerphi(n)", data: "eulerphi", examples: ["eulerphi(17)=16","eulerphi(100)=40"]},
+    {symbol: "harmonic", full: "harmonic(n)", data: "harmonic", examples: ["harmonic(1)=1","harmonic(2)="+formatNumberMax(1.5),"harmonic(3)="+formatNumberMax(1+1/2+1/3)]}
   ]));
 
   /* Trigonometric functions */
