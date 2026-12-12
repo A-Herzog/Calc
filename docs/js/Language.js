@@ -571,6 +571,9 @@ lang.expressionBuilder.functions.eulerphi.info="Berechnet den Wert der Eulersche
 lang.expressionBuilder.functions.harmonic={};
 lang.expressionBuilder.functions.harmonic.name="Harmonische Zahl";
 lang.expressionBuilder.functions.harmonic.info="Berechnet die n-te harmonische Zahl H(n)=1+1/2+1/3+...+1/n.";
+lang.expressionBuilder.functions.digamma={};
+lang.expressionBuilder.functions.digamma.name="Digamma-Funktion";
+lang.expressionBuilder.functions.digamma.info="Berechnet den Wert der Digamma-Funktion, welche die logarithmische Ableitung der Gamma-Funktion ist: <tt>&psi;(x)=d/dx log(&Gamma;(x))=(&Gamma;'(x))/(&Gamma;(x))</tt>.";
 
 lang.expressionBuilder.trigonometric={};
 lang.expressionBuilder.trigonometric.name="Trigonometrische Funktionen";
@@ -1500,6 +1503,9 @@ lang.expressionBuilder.functions.eulerphi.info="Calculates the value of Euler's 
 lang.expressionBuilder.functions.harmonic={};
 lang.expressionBuilder.functions.harmonic.name="Harmonic number";
 lang.expressionBuilder.functions.harmonic.info="Calculates the value of the harmonic number. The harmonic number is defined as the sum of the reciprocals of the first <tt>n</tt> natural numbers: <tt>H(n)=1+1/2+1/3+...+1/n</tt>.";
+lang.expressionBuilder.functions.digamma={};
+lang.expressionBuilder.functions.digamma.name="Digamma function";
+lang.expressionBuilder.functions.digamma.info="Calculates the value of the digamma function. The digamma function is defined as the logarithmic derivative of the gamma function: <tt>&psi;(x)=d/dx log(&Gamma;(x))=(&Gamma;'(x))/(&Gamma;(x))</tt>.";
 
 lang.expressionBuilder.trigonometric={};
 lang.expressionBuilder.trigonometric.name="Trigonometric functions";

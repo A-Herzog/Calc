@@ -416,6 +416,7 @@ function loadMathJSExtensions() {
     lowerRegGamma: lowRegGamma, /* P(a,x) */
     upperRegGamma: (a,x)=>1-lowRegGamma(a,x), /* Q(a,x)=1-P(a,x) */
     harmonic: n=>harmonic(n),
+    digamma: digamma,
     cv: cv,
     scv: scv,
     geomean: geomean,
@@ -596,6 +597,46 @@ function harmonic(n) {
     const gamma=0.577215664901532;
     return Math.log(n) + gamma + 1/(2*n) - 1/(12*n**2) + 1/(120*n**4) + 1/(252*n**6) - 1/(240*n**8) + 1/(132*n**10);
   }
+}
+
+/**
+ * Digamma function, the logarithmic derivative of the gamma function.
+ * @param {number} z Parameter z
+ * @returns Digamma(z)
+ */
+function digamma(z) {
+  if (z <= 0) throw new Error("z must be > 0");
+
+  /* Euler-Mascheroni constant */
+  if (z==1) return 0.577215664901532;
+
+    // Recursion to to z > 5
+    let n = 0;
+    while (z < 5) {
+        z += 1;
+        n++;
+    }
+
+    /* Asymptotic series */
+    let result = Math.log(z) - 1.0 / (2 * z);
+    let z2 = z * z;
+    let z_power = z2;
+
+    /* Bernoulli numbers B2, B4, ..., B14 */
+    const B = [0, 1/6, -1/30, 1/42, -1/30, 5/66, -691/2730, 7/6]; /* B2 to B14 */
+
+    for (let k = 1; k <= 7; k++) {
+        z_power *= z2;
+        result -= B[k] / (2 * k * z_power);
+    }
+
+    /* Reverse */
+    while (n-- > 0) {
+        z -= 1;
+        result -= 1.0 / z;
+    }
+
+    return result;
 }
 
 const defaultScope={
