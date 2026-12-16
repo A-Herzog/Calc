@@ -101,7 +101,8 @@ function initConverter() {
     {name: language.units.lengthLightSeconds, factor: 299792458, wiki: language.units.lengthLightSecondsWiki},
     {name: language.units.lengthLightYears, factor: 299792458*86400*365.2425, wiki: language.units.lengthLightYearsWiki},
     {name: language.units.lengthKlafter, factor: 0.3048*6, wiki: language.units.lengthKlafterWiki},
-    {name: language.units.lengthLachter, unit: "Ltr", factor: 1.9238, wiki: language.units.lengthLachterWiki, info: language.units.lengthLachterInfo}
+    {name: language.units.lengthLachter, unit: "Ltr", factor: 1.9238, wiki: language.units.lengthLachterWiki, info: language.units.lengthLachterInfo},
+    {name: language.units.lengthHairWidth, factor: 79/1000_000, wiki: language.units.lengthHairWidthWiki}
   ]);
 
   convertDataArea.push(...[
