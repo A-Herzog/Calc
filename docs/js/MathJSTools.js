@@ -608,7 +608,7 @@ function digamma(z) {
   if (z <= 0) throw new Error("z must be > 0");
 
   /* Euler-Mascheroni constant */
-  if (z==1) return 0.577215664901532;
+  if (z==1) return -0.577215664901532;
 
     // Recursion to to z > 5
     let n = 0;
