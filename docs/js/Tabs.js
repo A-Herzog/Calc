@@ -46,7 +46,9 @@ class Tabs {
   }
 
   #updatePermalink() {
-    Permalink.href=window.location.protocol+"//"+window.location.host+window.location.pathname+"?"+this.#getPermalink();
+    if (typeof Permalink !== "undefined" && Permalink) {
+      Permalink.href=window.location.protocol+"//"+window.location.host+window.location.pathname+"?"+this.#getPermalink();
+    }
   }
 
   /**
@@ -225,7 +227,9 @@ class Tabs {
     for (let i=0;i<this.#data.length;i++) this.addMain(i,i==0);
 
     this.#currentTab=this.#data[0].tab;
-    PermalinkOuter.style.display=(isDesktopApp || this.#currentTab.getPermaKey()=='')?"none":"";
+    if (typeof PermalinkOuter !== "undefined" && PermalinkOuter) {
+      PermalinkOuter.style.display=(isDesktopApp || this.#currentTab.getPermaKey()=='')?"none":"";
+    }
 
     return div;
   }
@@ -250,7 +254,9 @@ class Tabs {
     },10);
 
     this.#currentTab=rec.tab;
-    PermalinkOuter.style.display=(isDesktopApp || this.#currentTab.getPermaKey()=='')?"none":"";
+    if (typeof PermalinkOuter !== "undefined" && PermalinkOuter) {
+      PermalinkOuter.style.display=(isDesktopApp || this.#currentTab.getPermaKey()=='')?"none":"";
+    }
 
     return rec.tab;
   }
